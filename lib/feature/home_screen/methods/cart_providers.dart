@@ -12,7 +12,6 @@ class CartProvider extends ChangeNotifier {
   double get totalPrice =>
       _items.fold(0, (sum, item) => sum + (item.price * item.quantity));
 
-  // إضافة منتج للكارت
   void addItem(CartItem item) {
     final index = _items.indexWhere((element) => element.id == item.id);
     if (index >= 0) {

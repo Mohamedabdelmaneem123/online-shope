@@ -4,14 +4,17 @@ import 'package:provider/provider.dart';
 import '../home_screen/methods/cart_providers.dart';
 
 class CartScreen extends StatelessWidget {
+  const CartScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     var cart = Provider.of<CartProvider>(context);
 
     return Scaffold(
+
       appBar: AppBar(
         title: const Text(
-          'Your Cart',
+          '🛒Your Cart🛒',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
@@ -25,6 +28,7 @@ class CartScreen extends StatelessWidget {
         ),
       )
           : ListView.separated(
+
         padding: const EdgeInsets.all(16),
         itemCount: cart.items.length,
         separatorBuilder: (context, index) => const SizedBox(height: 12),
@@ -32,9 +36,9 @@ class CartScreen extends StatelessWidget {
           var item = cart.items[index];
           return Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(16),
-              boxShadow: [
+              boxShadow: const [
                 BoxShadow(
                   color: Colors.black12,
                   blurRadius: 8,
@@ -91,9 +95,9 @@ class CartScreen extends StatelessWidget {
           ? null
           : Container(
         padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
+        decoration:  BoxDecoration(
+          color: Theme.of(context).cardColor,
+          boxShadow: const [
             BoxShadow(color: Colors.black12, blurRadius: 6),
           ],
         ),

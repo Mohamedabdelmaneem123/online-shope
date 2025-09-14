@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen>
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
 
     // Navigate after 4 seconds
-    Timer(Duration(seconds: 8), () => checkLoginStatus());
+    Timer(Duration(seconds: 5), () => checkLoginStatus());
   }
 
   Future<void> checkLoginStatus() async {

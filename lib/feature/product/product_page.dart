@@ -1,7 +1,9 @@
+
 import 'package:e_commerce_app/feature/Carts/cart_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../Carts/model/cart_apis.dart';
+import '../../shared/notifications/notification_view.dart';
+import '../../shared/notifications/notifications_Page.dart';
 import '../Carts/model/cart_item.dart';
 import '../Model/model.dart';
 import '../home_screen/methods/cart_providers.dart';
@@ -20,15 +22,40 @@ class ProductDetailsPage extends StatelessWidget {
       actions:  [
         Padding(
           padding: EdgeInsets.all(16.0),
-          child: IconButton(
-            icon: Icon(Icons.shopping_cart),
-            onPressed: (){
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => CartScreen()),
-              );
-            },
-          )
+          child: Consumer<NotificationProvider>(
+              builder: (context, notifProvider, child) {
+                return Stack(
+                    children: [
+                      IconButton(
+                        icon: Icon(Icons.shopping_cart),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) =>  NotificationsPage()),
+                          );
+                        },
+                      ),
+                      if (notifProvider.notifications.isNotEmpty)
+                        Positioned(
+                          right: 8,
+                          top: 8,
+                          child: Container(
+                            padding: EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              notifProvider.notifications.length.toString(),
+                              style: TextStyle(color: Colors.white, fontSize: 12),
+                            ),
+                          ),
+                        ),
+                    ]
+                );
+              }
+          ),
+
         )
       ],),
       
@@ -63,7 +90,7 @@ class ProductDetailsPage extends StatelessWidget {
             ),
             Spacer(),
             ElevatedButton(
-              style: ButtonStyle(backgroundColor: MaterialStatePropertyAll(Colors.red)),
+              style: const ButtonStyle(backgroundColor: MaterialStatePropertyAll(Colors.red)),
               onPressed: () {
                 Provider.of<CartProvider>(context, listen: false).addItem(
                   CartItem(
@@ -74,8 +101,18 @@ class ProductDetailsPage extends StatelessWidget {
                     image: product.image,
                   ),
                 );
+                Provider.of<NotificationProvider>(context, listen: false)
+                    .addNotification(product);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${product.title} added to cart')),
+
+                  SnackBar(content: Text('${product.title} added to cart'),
+                      shape:BeveledRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    padding: EdgeInsetsDirectional.all(20),
+                    backgroundColor: Colors.lightGreen[200],
+
+                  ),
                 );
               },
               child: Center(child: Text('Add to Cart',style: TextStyle(color: Colors.white),)),
