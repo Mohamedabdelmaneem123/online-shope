@@ -1,4 +1,7 @@
+import 'package:e_commerce_app/shared/localization/App_localization.dart';
+import 'package:e_commerce_app/shared/localization/localprovider.dart';
 import 'package:e_commerce_app/shared/notifications/notifications_Page.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:e_commerce_app/shared/search_app/search.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -57,6 +60,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => NavigationProvider()),
         ChangeNotifierProvider(create: (_) => cartProvider),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ChangeNotifierProvider(create: (_) => SearchProvider()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
@@ -71,10 +75,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
+    final provider = Provider.of<LocaleProvider>(context);
     // return Consumer<ThemeProvider>(
     //   builder: (context, themeProvider, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
+
           themeMode: themeProvider.themeMode,
           theme: ThemeData.light().copyWith(
             appBarTheme:  AppBarTheme(
@@ -105,6 +111,18 @@ class MyApp extends StatelessWidget {
               )
             ),
           ),
+          locale: provider.locale,
+          supportedLocales: const [
+            Locale('en'),
+            Locale('ar'),
+          ],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+
           home: SplashScreen(),
         );
       }

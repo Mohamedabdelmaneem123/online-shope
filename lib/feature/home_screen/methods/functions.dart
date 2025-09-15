@@ -12,7 +12,7 @@ class NavigationProvider extends ChangeNotifier {
   final List<Widget> _pages = [
      Home_View(),
     CartScreen(),
-    const Setting(),
+     Setting(),
     // const Center(child: Text('Home Page', style: TextStyle(fontSize: 24))),
     // const Center(child: Text('cart Page', style: TextStyle(fontSize: 24))),
     // const Center(child: Text('settings Page', style: TextStyle(fontSize: 24))),

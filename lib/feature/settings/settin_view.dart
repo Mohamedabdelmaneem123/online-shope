@@ -3,14 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../shared/localization/localprovider.dart';
 import '../login/login_page.dart';
 import 'dark_mode.dart';
 
 class Setting extends StatelessWidget {
-  const Setting({super.key});
+   Setting({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<LocaleProvider>(context);
+
     return Padding(
       padding: const EdgeInsets.all(18.0),
       child:  Column(
@@ -91,28 +94,31 @@ class Setting extends StatelessWidget {
             alignment: Alignment.topLeft,
             child: Row(
               children: [
-                Consumer<ThemeProvider>(
+                Consumer<LocaleProvider>(
                   builder: (context, themeProvider, child) {
-                    return IconButton(
-                      icon: Icon(
-                        themeProvider.isDark ? Icons.language: Icons.language,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                    return  IconButton(
+                      icon:  Icon(Icons.language,color: Theme.of(context).colorScheme.primary),
                       onPressed: () {
-                        themeProvider.toggleTheme();
+                        provider.setLocale(
+                          provider.locale.languageCode == 'en' ? const Locale('ar') : const Locale('en'),
+                        );
                       },
                     );
                   },
                 ),
                 const SizedBox(width: 8),
-                Consumer<ThemeProvider>(
-                  builder: (context, themeProvider, child) {
+                Consumer<LocaleProvider>(
+                  builder: (context, localeProvider, child) {
                     return TextButton(
                       onPressed: () {
-                        themeProvider.toggleTheme();
+                        localeProvider.setLocale(
+                          localeProvider.locale.languageCode == 'en'
+                              ? const Locale('ar')
+                              : const Locale('en'),
+                        );
                       },
                       child: Text(
-                        themeProvider.isDark ? "عربي" : "English",
+                        localeProvider.locale.languageCode == 'en'? "عربي" : " english",
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.primary,
                           fontWeight: FontWeight.bold,
@@ -121,6 +127,8 @@ class Setting extends StatelessWidget {
                     );
                   },
                 ),
+
+
               ],
             ),
           )

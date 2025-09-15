@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../shared/localization/App_localization.dart';
 import '../../shared/notifications/notification_view.dart';
 import '../../shared/notifications/notifications_Page.dart';
 import '../../shared/search_app/search_delgated.dart';
@@ -117,10 +118,10 @@ class _HomeShopState extends State<HomeShop> {
           type: BottomNavigationBarType.shifting,
           showUnselectedLabels: true,
           onTap: navigationProvider.onItemTapped,
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'cart list'),
-            BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'settings'),
+          items:  [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: AppLocalizations.of(context)!.translate("Home") ?? "Home"),
+            BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label:AppLocalizations.of(context)!.translate( "cart list")??"cart"),
+            BottomNavigationBarItem(icon: Icon(Icons.settings), label:AppLocalizations.of(context)!.translate( "settings")??"settings"),
           ],
         ),
     );
