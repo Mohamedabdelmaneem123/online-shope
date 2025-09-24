@@ -1,14 +1,17 @@
+import 'package:cometchat_chat_uikit/cometchat_chat_uikit.dart';
+import 'package:e_commerce_app/feature/login/otp_screen/otp_provider/otp_provider.dart';
 import 'package:e_commerce_app/shared/localization/App_localization.dart';
 import 'package:e_commerce_app/shared/localization/localprovider.dart';
 import 'package:e_commerce_app/shared/notifications/notifications_Page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:e_commerce_app/shared/search_app/search.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'feature/home_screen/methods/cart_providers.dart';
 import 'feature/home_screen/methods/functions.dart';
 import 'feature/settings/dark_mode.dart';
-import 'feature/splash/splash.dart';   // غير المسار حسب مكان الـ SplashScreen
+import 'feature/splash/splash.dart';
 
 // 🌙 Theme Provider
 // class ThemeProvider extends ChangeNotifier {
@@ -50,9 +53,16 @@ import 'feature/splash/splash.dart';   // غير المسار حسب مكان ا
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  // await Firebase.initializeApp();
   final cartProvider = CartProvider();
   await cartProvider.loadCartFromPrefs();
+  UIKitSettings uiKitSettings = (UIKitSettingsBuilder()
+    ..appId = "1669241f31dd7f2aa"
+    ..region = "us"
+    ..authKey = "532168f113f420aa7c1c999bab75762a8453bd92"
+  ).build();
+
+  await CometChatUIKit.init(uiKitSettings: uiKitSettings);
 
   runApp(
     MultiProvider(
@@ -62,6 +72,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ChangeNotifierProvider(create: (_) => SearchProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
       ],
       child: MyApp(),

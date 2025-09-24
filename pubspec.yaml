@@ -40,6 +40,12 @@ dependencies:
   shared_preferences: ^2.2.3
   flutter_launcher_icons: ^0.13.1
   intl:
+  firebase_core:
+  firebase_auth:
+  flutter_bloc:
+  pin_code_fields:
+  cometchat_chat_uikit:
+
 
 dev_dependencies:
   flutter_test:

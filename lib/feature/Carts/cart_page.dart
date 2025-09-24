@@ -1,3 +1,4 @@
+import 'package:cometchat_chat_uikit/cometchat_chat_uikit.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -111,7 +112,11 @@ class CartScreen extends StatelessWidget {
             ),
             ElevatedButton(
               onPressed: () {
-                // TODO: Add checkout logic
+                Navigator.push(context,
+                   MaterialPageRoute(
+                     builder: (_) => const CometChatConversationsWithMessages(),)
+
+                );
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text("Proceeding to checkout..."),

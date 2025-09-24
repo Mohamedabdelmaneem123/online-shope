@@ -1,7 +1,10 @@
+import 'package:cometchat_chat_uikit/cometchat_chat_uikit.dart';
+import 'package:e_commerce_app/feature/home_screen/home_view.dart';
 import 'package:flutter/material.dart';
 
 import '../home_screen/home_page.dart';
 import 'model/Api_service.dart';
+import 'otp_screen/otp_page.dart';
 
 
 class LoginScreen extends StatefulWidget {
@@ -12,17 +15,34 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final usernameController = TextEditingController(text: "mor_2314");
   final passwordController = TextEditingController(text: "83r5^_");
+  final phonenumberController = TextEditingController(text: "+201140162540");
   bool isLoading = false;
 
   void login() async {
     setState(() => isLoading = true);
-    bool success = await AuthService.login(usernameController.text, passwordController.text);
+
+    bool success = await AuthService.login(
+      usernameController.text,
+      passwordController.text,
+    );
+
     setState(() => isLoading = false);
 
     if (success) {
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomeShop()));
+      String uid = usernameController.text.split('@')[0]; // مثلاً تاخد username كـ uid
+      await CometChatUIKit.login(uid);
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) =>Home_View()
+              // OtpScreen(phone: phonenumberController.text), // مرر رقم الموبايل
+        ),
+      );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Login Failed')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Login Failed')),
+      );
     }
   }
 
@@ -94,6 +114,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: InputDecoration(
                           prefixIcon: Icon(Icons.lock),
                           labelText: 'Password',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(height: 20),
+
+                      // Password
+                      TextField(
+                        controller: phonenumberController,
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(Icons.phone_android),
+                          labelText: 'phone number',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
